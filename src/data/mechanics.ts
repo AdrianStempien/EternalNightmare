@@ -90,6 +90,21 @@ export interface PassiveMods {
   rampMaxPct: number; // ...up to this cap
   physDamageDealtMult: number;
   intDamageDealtMult: number;
+  // ---- signature mechanics ----
+  onHitStatus: StatusSpec[]; // procs applied on landed hits
+  everyNthTurnEvery: number; // every Nth turn: +everyNthTurnPct damage (0 = off)
+  everyNthTurnPct: number;
+  lastStand?: { below: number; kind: StatusKind; magnitude: number; turns: number; label: string };
+  killRampPct: number; // +X% damage per knockout this battle
+  firstTurnDamagePct: number; // +X% damage on the first turn of combat
+  healMult: number; // multiplier on all healing received
+  reflectPhysOnly: boolean; // reflect only bounces physical damage
+  passivePiercePct: number; // all attacks ignore X% of defense
+  stealBuffOnHitChance: number;
+  cleanseOnHitChance: number;
+  bonusVsDotPct: number; // +X% damage vs enemies suffering damage over time
+  aoeDamageDealtMult: number; // +X% damage with area attacks
+  multiHitDamageDealtMult: number; // +X% damage with multi-hit attacks
 }
 
 export function emptyPlan(): MovePlan {
@@ -123,6 +138,7 @@ function pctOf(text: string, fallback = 0): number {
 }
 const TURN_WORDS: Record<string, number> = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
 };
 
 function turnsOf(text: string, fallback = 2): number {
@@ -236,7 +252,7 @@ export function parseMove(ability: AbilityDef): MovePlan {
   if (/steals? one positive buff|steals? .*buff/i.test(low)) plan.stealBuff = true;
   const rmBuff = low.match(/removes? (?:two|2|one|1) positive (?:enemy )?buffs?/i);
   if (rmBuff) plan.removeBuffs = /two|2/.test(rmBuff[0]) ? 2 : 1;
-  if (/disables? all enemy buffs|disables? enemy buffs/i.test(low)) plan.removeBuffs = 99;
+  if (/disables? all enemy buffs|disables? enemy buffs|removes? all (?:enemy |positive )?buffs?/i.test(low)) plan.removeBuffs = 99;
 
   // Buffs on self — evaluate per effect line so %/turns come from the right line.
   // Skip lines describing effects on the enemy.
@@ -408,6 +424,28 @@ function guessVsType(l: string): StatusSpec['vsType'] {
 
 // ---------- Passive parsing ----------
 
+const ON_HIT_STATUSES: { re: RegExp; kind: StatusKind; label: string; magnitude: number; source?: string; statKey?: StatusSpec['statKey']; vsType?: StatusSpec['vsType'] }[] = [
+  { re: /fear/, kind: 'fear', label: 'Fear', magnitude: 1 },
+  { re: /confusion|madness|psychological/, kind: 'confusion', label: 'Confusion', magnitude: 1 },
+  { re: /stun/, kind: 'stun', label: 'Stun', magnitude: 0 },
+  { re: /sleep/, kind: 'sleep', label: 'Sleep', magnitude: 0 },
+  { re: /immobiliz|root|bind|grab/, kind: 'root', label: 'Immobilized', magnitude: 0, statKey: 'speed', vsType: 'all' },
+  { re: /mark|brand|scent/, kind: 'mark', label: 'Marked', magnitude: 0.3 },
+  { re: /bleed/, kind: 'dot', label: 'Bleeding', magnitude: 0, source: 'bleed' },
+  { re: /poison|venom|toxin/, kind: 'dot', label: 'Poisoned', magnitude: 0, source: 'poison' },
+  { re: /burn|fire|scorch/, kind: 'dot', label: 'Burning', magnitude: 0, source: 'fire' },
+  { re: /corrosion|acid|melting/, kind: 'dot', label: 'Corrosion', magnitude: 0, source: 'corrosion' },
+  { re: /disease|plague|infection/, kind: 'dot', label: 'Diseased', magnitude: 0, source: 'disease' },
+  { re: /curse|cursed|blight/, kind: 'dot', label: 'Cursed', magnitude: 0, source: 'psychic' },
+  { re: /cold|frost|chill/, kind: 'dot', label: 'Frostbitten', magnitude: 0, source: 'frost' },
+];
+
+const LAST_STAND_BUFFS: Record<string, { kind: StatusKind; magnitude: number; label: string }> = {
+  evasion: { kind: 'evasion', magnitude: 0.4, label: 'Cornered Evasion' },
+  haste: { kind: 'haste', magnitude: 0.35, label: 'Cornered Haste' },
+  'attack power': { kind: 'atkUp', magnitude: 0.3, label: 'Cornered Fury' },
+};
+
 export function parsePassive(passive: PassiveDef): PassiveMods {
   const mods: PassiveMods = {
     damageTakenMult: 1,
@@ -441,6 +479,19 @@ export function parsePassive(passive: PassiveDef): PassiveMods {
     rampMaxPct: 0.5,
     physDamageDealtMult: 1,
     intDamageDealtMult: 1,
+    onHitStatus: [],
+    everyNthTurnEvery: 0,
+    everyNthTurnPct: 0,
+    killRampPct: 0,
+    firstTurnDamagePct: 0,
+    healMult: 1,
+    reflectPhysOnly: false,
+    passivePiercePct: 0,
+    stealBuffOnHitChance: 0,
+    cleanseOnHitChance: 0,
+    bonusVsDotPct: 0,
+    aoeDamageDealtMult: 0,
+    multiHitDamageDealtMult: 0,
   };
 
   const lines = passive.effects.join(' | ');
@@ -506,6 +557,9 @@ export function parsePassive(passive: PassiveDef): PassiveMods {
       if (/stun|sleep/i.test(l)) mods.immunities.add('stun');
       if (/disease/i.test(l)) mods.immunities.add('dot:disease');
       if (/corrosion|acid/i.test(l)) mods.immunities.add('dot:corrosion');
+      if (/cold|frost|chill/i.test(l)) mods.immunities.add('dot:frost');
+      if (/curse|cursed|blight|madness/i.test(l)) mods.immunities.add('dot:psychic');
+      if (/fire|burn/i.test(l)) mods.immunities.add('dot:fire');
     }
 
     // Cheat death
@@ -531,8 +585,11 @@ export function parsePassive(passive: PassiveDef): PassiveMods {
     if (m) mods.debuffBonusPct = parseInt(m[1], 10) / 100;
     m = l.match(/restores?\s*hp\s*equal to\s*(\d+)%\s*of\s*damage\s*dealt|lifesteal/i);
     if (m && m[1]) mods.lifestealPct = Math.max(mods.lifestealPct, parseInt(m[1], 10) / 100);
-    m = l.match(/reflects?\s*(\d+)%\s*of\s*(?:incoming\s*)?damage/i);
-    if (m) mods.reflectPct = Math.max(mods.reflectPct, parseInt(m[1], 10) / 100);
+    m = l.match(/reflects?\s*(\d+)%\s*of\s*(incoming\s+)?(physical\s+)?damage/i);
+    if (m) {
+      mods.reflectPct = Math.max(mods.reflectPct, parseInt(m[1], 10) / 100);
+      if (m[3]) mods.reflectPhysOnly = true;
+    }
     m = l.match(/takes?\s*(\d+)%\s*additional damage while below\s*(\d+)%\s*hp/i);
     if (m) mods.lowHpTakenMult = { below: parseInt(m[2], 10) / 100, takenMult: 1 + parseInt(m[1], 10) / 100 };
     m = l.match(/deals?\s*(\d+)%\s*additional damage while below\s*(\d+)%\s*hp/i);
@@ -552,8 +609,79 @@ export function parsePassive(passive: PassiveDef): PassiveMods {
     m = l.match(/first (?:damaging )?attack[^.]*?(\d+)%\s*additional/i);
     if (m) mods.bonusDamage.push({ cond: 'firstAttack', pct: parseInt(m[1], 10) / 100 });
 
+    // ---- signature mechanics ----
+    // "On hit: X% chance to inflict Y for N turns"
+    const oh = l.match(/on hit[^.]*?(\d+)%\s*chance to inflict\s+(.+?)\s*for\s+([a-z0-9]+(?:\s+[a-z0-9]+)?)\s+turns?/i)
+      || l.match(/on hit[^.]*?(\d+)%\s*chance to inflict\s+(.+?)\s*$/i);
+    if (oh) {
+      const statusText = oh[2];
+      const ohTurns = oh[3] ? turnsOf(oh[0], 2) : turnsOf(l, 2);
+      for (const os of ON_HIT_STATUSES) {
+        if (!os.re.test(statusText)) continue;
+        mods.onHitStatus.push({
+          kind: os.kind,
+          label: os.label,
+          magnitude: os.magnitude,
+          turns: ohTurns,
+          chance: parseInt(oh[1], 10) / 100,
+          source: os.source,
+          statKey: os.statKey,
+          vsType: os.vsType,
+        });
+        break;
+      }
+    }
+    // "Every Nth turn: +X% damage"
+    m = l.match(/every\s+([a-z]+|\d+)(?:st|nd|rd|th)?\s+turn[^.]*?(\d+)%/i);
+    if (m) {
+      const n = TURN_WORDS[m[1].toLowerCase()] ?? parseInt(m[1], 10);
+      if (n > 0) {
+        mods.everyNthTurnEvery = n;
+        mods.everyNthTurnPct = Math.max(mods.everyNthTurnPct, parseInt(m[2], 10) / 100);
+      }
+    }
+    // "Each knockout: +X% damage"
+    m = l.match(/each\s+(?:knockout|enemy defeated|foe slain|kill)[^.]*?(\d+)%/i);
+    if (m) mods.killRampPct = Math.max(mods.killRampPct, parseInt(m[1], 10) / 100);
+    // "First turn of combat: +X% damage"
+    m = l.match(/first turn[^.]*?(\d+)%/i);
+    if (m) mods.firstTurnDamagePct = Math.max(mods.firstTurnDamagePct, parseInt(m[1], 10) / 100);
+    // "While below X% HP: gains Evasion/Haste/attack power"
+    const ls = l.match(/while below\s*(\d+)%\s*hp[^.]*?gains?\s+(evasion|haste|attack power)/i);
+    if (ls && LAST_STAND_BUFFS[ls[2].toLowerCase()]) {
+      const b = LAST_STAND_BUFFS[ls[2].toLowerCase()];
+      mods.lastStand = {
+        below: parseInt(ls[1], 10) / 100,
+        kind: b.kind,
+        magnitude: b.magnitude,
+        turns: 3,
+        label: b.label,
+      };
+    }
+    // "Healing received is X% stronger"
+    m = l.match(/healing (?:received|taken)[^.]*?(\d+)%\s*stronger/i);
+    if (m) mods.healMult = Math.max(mods.healMult, 1 + parseInt(m[1], 10) / 100);
+    // "All attacks ignore X% of defense"
+    m = l.match(/all attacks ignore\s*(\d+)%\s*of\s*(?:enemy\s+|target'?s?\s+|their\s+)?defen[cs]e/i);
+    if (m) mods.passivePiercePct = Math.max(mods.passivePiercePct, parseInt(m[1], 10) / 100);
+    // "X% chance on hit to steal a buff"
+    m = l.match(/(\d+)%\s*chance[^.]*?steal[^.]*?buff/i);
+    if (m) mods.stealBuffOnHitChance = Math.max(mods.stealBuffOnHitChance, parseInt(m[1], 10) / 100);
+    // "X% chance to cleanse a debuff when hit"
+    m = l.match(/(\d+)%\s*chance[^.]*?cleanse[^.]*?when hit/i);
+    if (m) mods.cleanseOnHitChance = Math.max(mods.cleanseOnHitChance, parseInt(m[1], 10) / 100);
+    // "Deals X% additional damage to enemies suffering damage over time"
+    m = l.match(/(\d+)%\s*additional damage to enemies suffering (?:damage over time|a dot|any affliction)/i);
+    if (m) mods.bonusVsDotPct = Math.max(mods.bonusVsDotPct, parseInt(m[1], 10) / 100);
+    // "Deals X% additional damage with area attacks"
+    m = l.match(/(\d+)%\s*additional damage with (?:area|aoe) attacks/i);
+    if (m) mods.aoeDamageDealtMult = Math.max(mods.aoeDamageDealtMult, parseInt(m[1], 10) / 100);
+    // "Deals X% additional damage with multi-hit attacks"
+    m = l.match(/(\d+)%\s*additional damage with multi-?hit/i);
+    if (m) mods.multiHitDamageDealtMult = Math.max(mods.multiHitDamageDealtMult, parseInt(m[1], 10) / 100);
+
     // Conditional damage bonuses from passive — skip lines that are triggers/immunities, not damage bonuses
-    if (!/cannot|immune|restores?|regenerat|heals?/i.test(l)) {
+    if (!/cannot|immune|restores?|regenerat|heals?|on hit|inflict|chance to/i.test(l)) {
       const condMap: { re: RegExp; cond: Cond; needsFoe?: boolean }[] = [
         { re: /frightened (?:enem|target|foe)|enemy becomes frightened|suffering fear/i, cond: 'fear' },
         { re: /confused (?:enem|target|foe)|becomes confused|suffering confusion/i, cond: 'confusion' },
@@ -565,7 +693,10 @@ export function parsePassive(passive: PassiveDef): PassiveMods {
         { re: /slower (?:enem|target|foe)/i, cond: 'slower' },
       ];
       const foeTargeted = /against|to\s+(?:enemies|targets|foes)/i.test(l);
-      for (const cm of condMap) {
+      // "Gains X% damage whenever an enemy becomes/receives..." is a debuff-trigger
+      // bonus, not a conditional-vs-status bonus — don't double-count it here.
+      const isDebuffTrigger = /gains?\s*\d+%\s*(?:\w+\s+)?damage\s*whenever an enemy/i.test(l);
+      for (const cm of isDebuffTrigger ? [] : condMap) {
         if (cm.needsFoe && !foeTargeted) continue;
         if (cm.re.test(l)) {
           const pct = pctOf(l, 0.15);

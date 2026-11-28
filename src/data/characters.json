@@ -68,17 +68,27 @@
             "Ignores 25% of physical defense",
             "Inflicts Bleeding for three turns"
           ]
+        },
+        {
+          "name": "The Hook's Claim",
+          "type": "Physical",
+          "description": "The hooks find purchase. The claim is permanent.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Fear for one turn",
+            "Marks the target for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Priest of the Order",
         "description": "A being of pure ritual suffering — pain is his liturgy and yours is the sermon.",
         "effect": [
-          "Immune to ordinary fear",
-          "Reduces incoming physical damage by 25%",
-          "Cannot be immobilized by ordinary physical restraints",
-          "Physical attacks deal 15% additional damage",
-          "Gains 5% damage each turn, up to 25%"
+          "On hit: 20% chance to inflict Fear for two turns",
+          "Deals 15% additional damage against immobilized enemies",
+          "Gains 10% damage whenever an enemy becomes frightened, up to 30%"
         ]
       }
     },
@@ -149,17 +159,27 @@
             "Applies Fear for two turns",
             "Ignores 35% of paranormal resistance"
           ]
+        },
+        {
+          "name": "The Silent Judgment",
+          "type": "Paranormal",
+          "description": "It does not rage. It does not hurry. It only decides.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy attack power by 25%",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Manifestation of Guilt",
         "description": "He does not hunt you. He has always been waiting inside the shame you carry.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Immune to ordinary fear and psychological manipulation",
-          "Regenerates 3% maximum HP each turn",
-          "Deals 15% additional damage against enemies below 40% HP",
-          "Physical attacks deal 15% additional damage"
+          "Every fourth turn: +50% damage",
+          "Reduces incoming damage by 20%",
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -231,17 +251,27 @@
             "The second strike deals 60% damage",
             "Inflicts Bleeding for three turns"
           ]
+        },
+        {
+          "name": "Perfect Mimicry",
+          "type": "Paranormal",
+          "description": "It wears your shape better than you ever did.",
+          "effects": [
+            "Steals one positive buff",
+            "Grants Evasion for two turns",
+            "Removes one negative status effect"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Perfect Cellular Adaptation",
         "description": "It has worn a hundred faces. Yours is next.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
-          "Reduces repeated damage from the same attack type by 15%",
-          "Immune to conventional poison",
-          "Deals 15% additional damage against confused enemies",
-          "Physical attacks deal 10% additional damage"
+          "On hit: 15% chance to steal a buff",
+          "Reduces repeated damage from the same attack type by 25%",
+          "Has a 25% chance to evade incoming attacks"
         ]
       }
     },
@@ -312,17 +342,27 @@
             "Applies Fear for two turns",
             "Ignores 30% of paranormal resistance"
           ]
+        },
+        {
+          "name": "The Cursed Screen",
+          "type": "Paranormal",
+          "description": "The television only shows one channel: your ending.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Prevents enemy healing for two turns",
+            "Reduces enemy accuracy by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Unending Curse",
         "description": "She died in a well. The well did not keep her.",
         "effect": [
-          "Immune to poison and bleeding",
-          "Cannot be permanently defeated through ordinary physical damage",
-          "Cursed enemies deal 15% less damage to Sadako",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Paranormal attacks deal 10% additional damage"
+          "On hit: 20% chance to inflict Sleep for two turns",
+          "Cursed enemies deal 20% less damage",
+          "Immune to Poison, Disease, and Bleeding"
         ]
       }
     },
@@ -393,16 +433,27 @@
             "Applies Fear for two turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "Dream Invasion",
+          "type": "Paranormal",
+          "description": "You are already asleep. You just haven't noticed.",
+          "effects": [
+            "Applies Sleep for two turns",
+            "Grants Evasion for one turn",
+            "Increases speed by 20% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Master of the Dream Realm",
         "description": "You cannot fight him in the waking world. You cannot wake up either.",
         "effect": [
-          "Paranormal attacks deal 20% additional damage against frightened enemies",
-          "Immune to ordinary sleep effects",
-          "Regenerates 5% HP while at least one enemy is confused",
-          "Deals 10% additional damage against confused enemies"
+          "First turn of combat: +40% damage",
+          "On hit: 15% chance to inflict Confusion for two turns",
+          "Has a 25% chance to evade incoming attacks"
         ]
       }
     },
@@ -474,17 +525,27 @@
             "Deals bonus damage to frightened enemies",
             "Applies Cursed for two turns"
           ]
+        },
+        {
+          "name": "The Hook's Demand",
+          "type": "Physical",
+          "description": "The swarm has already chosen. You are simply late.",
+          "effects": [
+            "Marks the target for three turns",
+            "Reduces enemy speed by 30%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Legend Lives",
         "description": "Say his name enough times and he arrives with the whole crowd.",
         "effect": [
-          "Reduces incoming damage by 20%",
-          "Restores 3% maximum HP when an enemy becomes frightened",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against marked enemies"
+          "On hit: 25% chance to inflict Bleeding for three turns",
+          "Gains 10% damage whenever an enemy becomes frightened, up to 30%",
+          "Deals 15% additional damage against enemies below 50% HP"
         ]
       }
     },
@@ -556,17 +617,27 @@
             "The next attack deals 40% additional damage",
             "Applies Fear for one turn"
           ]
+        },
+        {
+          "name": "Neural Corrosion",
+          "type": "Paranormal",
+          "description": "The acid is not in the wound. The wound is in the acid.",
+          "effects": [
+            "Applies Corrosion for three turns",
+            "Reduces physical defense by 25%",
+            "Reduces enemy speed by 20%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Perfect Organism",
         "description": "Engineered. Evolved. Unfinished.",
         "effect": [
-          "Immune to ordinary poison",
-          "Reduces incoming physical damage by 15%",
-          "Counterattacks melee attackers for damage equal to 8% of its Strength",
-          "Physical attacks deal 15% additional damage",
-          "Deals 15% additional damage against immobilized enemies"
+          "On hit: 20% chance to inflict Corrosion for three turns",
+          "Reduces incoming physical damage by 25%",
+          "Deals 20% additional damage to enemies suffering damage over time"
         ]
       }
     },
@@ -643,11 +714,9 @@
         "name": "Ultimate Hunter",
         "description": "It does not hunt prey. It harvests.",
         "effect": [
-          "Reveals concealed enemies",
-          "Deals 15% additional damage against marked targets",
-          "Immune to ordinary ambush effects",
+          "All attacks ignore 15% of defense",
           "Intelligence-Based attacks deal 15% additional damage",
-          "Deals 10% additional damage against slower enemies"
+          "Deals 20% additional damage while below 50% HP"
         ]
       }
     },
@@ -725,11 +794,10 @@
         "name": "Lord of the Undead",
         "description": "He has forgotten more than you will ever know. He remembers your name.",
         "effect": [
-          "Regenerates 6% maximum HP each turn",
-          "Immune to poison and ordinary disease",
+          "Reflects 20% of physical damage taken",
           "Takes 25% additional damage while below 50% HP",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against marked enemies"
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison and Bleeding"
         ]
       }
     },
@@ -801,17 +869,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "Feast of Fears",
+          "type": "Paranormal",
+          "description": "Every scream you have ever suppressed is already his.",
+          "effects": [
+            "Restores 15% maximum HP",
+            "Removes one negative status effect",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "You Can't Get Rid of the Babadook",
         "description": "It only exists when you look away. Look at it now.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
           "Restores 5% maximum HP when an enemy becomes frightened",
-          "Gains 10% paranormal damage for each frightened enemy, up to 30%",
-          "Deals 15% additional damage against frightened enemies",
-          "Paranormal attacks deal 10% additional damage"
+          "Deals 20% additional damage against frightened enemies",
+          "Immune to ordinary fear"
         ]
       }
     },
@@ -883,17 +961,27 @@
             "Applies Fear for two turns",
             "Ignores 30% of paranormal resistance"
           ]
+        },
+        {
+          "name": "The Dance of Drains",
+          "type": "Paranormal",
+          "description": "You float down here. It is warmer than it looks.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 40%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Ancient Fear-Eater",
         "description": "It has worn a clown's face for longer than your species has had language.",
         "effect": [
-          "Gains 8% paranormal damage whenever an enemy becomes frightened, up to 32%",
-          "Immune to ordinary poison and disease",
-          "Regenerates 5% maximum HP each turn",
-          "Paranormal attacks deal 15% additional damage",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "On hit: 20% chance to inflict Fear for two turns",
+          "Has a 25% chance to evade incoming attacks",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -964,17 +1052,27 @@
             "Applies Cursed for three turns",
             "Deals bonus damage to enemies below 40% HP"
           ]
+        },
+        {
+          "name": "The Long Winter",
+          "type": "Paranormal",
+          "description": "Winter does not end. Neither does the hunger.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Reduces enemy speed by 30%",
+            "Reduces enemy attack power by 20%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Insatiable Hunger",
         "description": "Winter is not a season to it. Winter is a meal.",
         "effect": [
-          "Deals 15% additional damage against enemies below 40% HP",
+          "Each knockout: +5% damage",
           "Restores HP equal to 10% of damage dealt",
-          "Immune to ordinary cold effects",
-          "Physical attacks deal 15% additional damage",
-          "Deals 10% additional damage against marked enemies"
+          "Deals 20% additional damage against enemies below 40% HP"
         ]
       }
     },
@@ -1046,17 +1144,27 @@
             "Reduces physical defense by 25%",
             "Deals bonus damage to immobilized enemies"
           ]
+        },
+        {
+          "name": "The Forest's Embrace",
+          "type": "Paranormal",
+          "description": "The roots remember every footstep. They are patient.",
+          "effects": [
+            "Grants a shield equal to 35% of maximum HP",
+            "Restores 10% maximum HP",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Spirit of the Forest",
         "description": "The woods were here first. They will be here after.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
+          "On hit: 20% chance to inflict Immobilized for one turn",
           "Deals 15% additional damage against immobilized enemies",
-          "Increases paranormal damage by 15%",
-          "Deals 10% additional damage against diseased enemies",
-          "Paranormal attacks deal 10% additional damage"
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -1127,17 +1235,27 @@
             "Reduces enemy paranormal resistance by 30%",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Witch's Tithe",
+          "type": "Intelligence-Based",
+          "description": "Every favor has a price. Yours is due.",
+          "effects": [
+            "Steals one positive buff",
+            "Applies Cursed for two turns",
+            "Removes one positive enemy buff"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Ancient Witchcraft",
         "description": "She has outlived every king who tried to burn her cottage.",
         "effect": [
-          "Reduces incoming paranormal damage by 25%",
+          "On hit: 15% chance to inflict Curse for three turns",
           "Curse duration increases by one turn",
-          "Immune to ordinary confusion",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Intelligence-Based attacks deal 10% additional damage"
+          "Deals 20% additional damage to enemies suffering damage over time"
         ]
       }
     },
@@ -1209,17 +1327,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Question",
+          "type": "Physical",
+          "description": "She asks again. The answer has not improved.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 35%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Unanswerable Question",
         "description": "She asks once. There is no correct answer. There is only the scissors.",
         "effect": [
-          "Deals 10% additional damage against frightened enemies",
-          "Deals 15% additional damage against confused enemies",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Physical attacks deal 10% additional damage"
+          "On hit: 20% chance to inflict Confusion for two turns",
+          "Deals 20% additional damage against confused enemies",
+          "Immune to ordinary fear"
         ]
       }
     },
@@ -1291,16 +1419,26 @@
             "Removes one negative status effect",
             "Increases the next attack's damage by 35%"
           ]
+        },
+        {
+          "name": "Wear Their Face",
+          "type": "Paranormal",
+          "description": "The face was always yours. It is simply returned now.",
+          "effects": [
+            "Steals one positive buff",
+            "Grants Evasion for two turns",
+            "Increases speed by 20% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Master of Disguise",
         "description": "You cannot fight it. You can only fail to recognize it until it is too late.",
         "effect": [
+          "Reduces incoming damage from the first attack by 40%",
           "Begins combat with Evasion",
-          "Reduces incoming damage from the first attack by 30%",
-          "Immune to ordinary detection-based debuffs",
-          "Has a 20% chance to evade incoming attacks",
           "Deals 15% additional damage against confused enemies"
         ]
       }
@@ -1378,11 +1516,10 @@
         "name": "Harbinger of Disaster",
         "description": "It appears before the bridge falls. It does not cause the fall. It enjoys it.",
         "effect": [
-          "Gains 15% speed after successfully evading an attack",
-          "Immune to ordinary confusion",
+          "Gains 20% speed after successfully evading an attack",
+          "Has a 30% chance to evade incoming attacks",
           "Fear effects last one additional turn",
-          "Has a 20% chance to evade incoming attacks",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "Deals 20% additional damage against frightened enemies"
         ]
       }
     },
@@ -1452,20 +1589,31 @@
           "effects": [
             "Damages all enemies",
             "Applies Confusion for two turns",
-            "Prevents enemy healing for two turns",
             "Ignores 35% of all defenses"
           ]
+        },
+        {
+          "name": "The Dreamer's Bargain",
+          "type": "Paranormal",
+          "description": "Reality is a suggestion. The suggestion is patient.",
+          "effects": [
+            "Removes all enemy buffs",
+            "Applies Madness for two turns",
+            "Reduces all enemy attributes by 15% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Great Old One",
         "description": "Its dreams predate your gods. Your gods are its furniture.",
         "effect": [
-          "Reduces all incoming damage by 45%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Fear, Confusion, Poison, and Bleeding",
-          "Ordinary physical attacks cannot permanently defeat him",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "Cannot be permanently defeated",
+          "On hit: 25% chance to inflict Confusion for two turns",
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold"
         ]
       }
     },
@@ -1538,17 +1686,28 @@
             "Reduces enemy attributes by 20% for three turns",
             "Deals bonus damage to enemies suffering Madness"
           ]
+        },
+        {
+          "name": "A Thousand Whispers",
+          "type": "Paranormal",
+          "description": "Which voice is real? The question is the trap.",
+          "effects": [
+            "Applies Confusion for three turns",
+            "Disables one random active ability for two turns",
+            "Removes one positive enemy buff"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Messenger of the Outer Gods",
         "description": "It wears a thousand faces and none of them are its own.",
         "effect": [
-          "Reduces all incoming damage by 40%",
-          "Immune to ordinary status effects",
-          "Cannot be permanently defeated through conventional physical attacks",
           "Gains 10% damage whenever an enemy receives a debuff, up to 30%",
-          "Deals 15% additional damage against confused enemies"
+          "Cannot be permanently defeated",
+          "Immune to ordinary status effects",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -1620,17 +1779,27 @@
             "Has a 30% chance to Stun",
             "Ignores 20% of defense"
           ]
+        },
+        {
+          "name": "The Long Watch",
+          "type": "Paranormal",
+          "description": "It stood in the hallway for decades. It is still standing.",
+          "effects": [
+            "Marks the target for three turns",
+            "Applies Fear for two turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Motionless Guardian",
         "description": "It stood in the hallway for decades. It is still standing.",
         "effect": [
-          "Reduces incoming damage by 20% while not attacking",
-          "His first damaging attack deals 30% additional damage",
-          "Immune to ordinary poison",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "His first attack deals 40% additional damage",
+          "Healing received is 30% stronger",
+          "Reduces incoming damage by 25% while not attacking"
         ]
       }
     },
@@ -1701,17 +1870,27 @@
             "Ignores 35% of physical defense",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Family's Tools",
+          "type": "Physical",
+          "description": "Every tool in the shed was measured for you.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Fear for one turn",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Relentless Brute",
         "description": "He was born into the family business. The business is you.",
         "effect": [
-          "Reduces incoming physical damage by 15%",
-          "Deals 15% additional physical damage against immobilized enemies",
-          "Immune to ordinary Fear",
-          "Physical attacks deal 10% additional damage",
-          "Gains 5% damage each turn, up to 20%"
+          "Gains 5% damage each turn, up to 40%",
+          "Reduces incoming physical damage by 20%",
+          "Physical attacks deal 15% additional damage"
         ]
       }
     },
@@ -1783,17 +1962,27 @@
             "Ignores 25% of physical defense",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "Who's There?",
+          "type": "Intelligence-Based",
+          "description": "The voice on the phone is always someone you know.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 35%",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Anyone Can Wear the Mask",
         "description": "The voice on the phone is always someone you know.",
         "effect": [
-          "Begins combat with a 20% evasion bonus for one turn",
-          "Deals 20% additional damage against enemies suffering Confusion",
-          "Has no supernatural resistances",
-          "Intelligence-Based attacks deal 15% additional damage",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Begins combat with Evasion",
+          "Deals 20% additional damage against confused enemies",
+          "Intelligence-Based attacks deal 15% additional damage"
         ]
       }
     },
@@ -1870,11 +2059,10 @@
         "name": "Ahead of the Game",
         "description": "Every horror is a puzzle. He has already solved yours.",
         "effect": [
-          "Reveals enemy weaknesses at the beginning of combat",
-          "Trap abilities deal 25% additional damage",
-          "Reduces the effectiveness of enemy surprise attacks by 30%",
-          "Has exceptionally low resistance to direct physical attacks",
-          "Intelligence-Based attacks deal 10% additional damage"
+          "Trap abilities deal 30% additional damage",
+          "Has low resistance to direct physical damage",
+          "Intelligence-Based attacks deal 10% additional damage",
+          "Reduces the effectiveness of enemy surprise attacks"
         ]
       }
     },
@@ -1952,12 +2140,9 @@
         "name": "Impossible to Keep Down",
         "description": "He has died a thousand times in a thousand films. He remembers all of them.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Regenerates 5% maximum HP each turn",
-          "Immune to ordinary fear",
-          "Cannot be defeated through conventional physical damage alone",
-          "Deals 10% additional damage against enemies below 40% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Cannot be permanently defeated through conventional damage",
+          "Reduces incoming damage by 25%",
+          "Regenerates 5% maximum HP each turn"
         ]
       }
     },
@@ -2029,17 +2214,27 @@
             "Removes one positive enemy buff",
             "Deals bonus damage to confused enemies"
           ]
+        },
+        {
+          "name": "Good Guy Charm",
+          "type": "Paranormal",
+          "description": "He says please. He does not mean it — but he does say it.",
+          "effects": [
+            "Steals one positive buff",
+            "Applies Confusion for one turn",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Killer Doll",
         "description": "He is small enough to hide anywhere. He is patient enough to wait.",
         "effect": [
-          "Immune to poison and ordinary disease",
-          "Reduces incoming physical damage by 15%",
-          "Gains 20% evasion against enemies with significantly higher Strength",
-          "Deals 15% additional damage against confused enemies",
-          "Intelligence-Based attacks deal 10% additional damage"
+          "Has 40% evasion against enemies with significantly higher strength",
+          "On hit: 15% chance to steal a buff",
+          "Deals 15% additional damage against confused enemies"
         ]
       }
     },
@@ -2111,17 +2306,27 @@
             "Grants Evasion for one turn",
             "Applies Fear for two turns"
           ]
+        },
+        {
+          "name": "The Shadow's Embrace",
+          "type": "Paranormal",
+          "description": "The shadow follows because it has nowhere else to be.",
+          "effects": [
+            "Grants Evasion for two turns",
+            "Applies Cursed for two turns",
+            "Increases speed by 20% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Plague-Bearing Vampire",
         "description": "The shadow follows him because it has nowhere else to be.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
-          "Deals 15% additional damage to diseased enemies",
-          "Takes 30% additional damage from sunlight-based attacks",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Paranormal attacks deal 10% additional damage"
+          "On hit: 20% chance to inflict Disease for three turns",
+          "Deals 20% additional damage against diseased enemies",
+          "Regenerates 5% maximum HP each turn"
         ]
       }
     },
@@ -2193,18 +2398,28 @@
             "Reduces target defense by 20%",
             "Has a 30% chance to attack twice"
           ]
+        },
+        {
+          "name": "Adhesive Grasp",
+          "type": "Physical",
+          "description": "The ceiling is closer than it looks. So is he.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Corrosion for two turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Human-Insect Hybrid",
         "description": "He wanted to be more than human. He did not specify which parts.",
         "effect": [
-          "Reduces incoming physical damage by 20%",
-          "Immune to ordinary poison",
-          "Regenerates 3% maximum HP each turn",
-          "Cannot use conventional healing abilities effectively",
-          "Deals 15% additional damage against diseased enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Cannot use conventional healing",
+          "Regenerates 5% maximum HP each turn",
+          "On hit: 20% chance to inflict Corrosion for three turns",
+          "Deals 15% additional damage to enemies suffering damage over time"
         ]
       }
     },
@@ -2276,17 +2491,27 @@
             "Deals bonus damage to enemies below 50% HP",
             "Has a 25% chance to attack twice"
           ]
+        },
+        {
+          "name": "The Midnight Ride",
+          "type": "Physical",
+          "description": "The road behind you is already gone.",
+          "effects": [
+            "Marks the target for three turns",
+            "Reduces enemy speed by 30%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Headless Rider",
         "description": "The horse does not ask questions. The rider does not need a head to swing.",
         "effect": [
-          "Immune to Fear and Bleeding",
-          "Gains 15% speed while pursuing a marked enemy",
-          "Reduces incoming physical damage by 20%",
-          "Physical attacks deal 15% additional damage",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "Gains 30% speed while pursuing a marked enemy",
+          "Immune to ordinary fear and bleeding",
+          "Physical attacks deal 15% additional damage"
         ]
       }
     },
@@ -2357,17 +2582,27 @@
             "Reduces Endurance by 20% for two turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Omen Revealed",
+          "type": "Paranormal",
+          "description": "The prophecy ends here. You are the ending.",
+          "effects": [
+            "Applies Fear for two turns",
+            "Marks the target for three turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Harbinger of Death",
         "description": "He does not kill you. He announces that you were going to die anyway.",
         "effect": [
-          "Immune to Fear and ordinary psychological effects",
-          "Reduces incoming paranormal damage by 25%",
-          "Marked enemies cannot evade the Dullahan's attacks",
-          "Deals 15% additional damage against marked enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Marked enemies cannot evade",
+          "Deals 25% additional damage against marked enemies",
+          "Reduces incoming paranormal damage by 20%"
         ]
       }
     },
@@ -2439,17 +2674,27 @@
             "Applies Madness for three turns",
             "Reduces paranormal resistance by 30%"
           ]
+        },
+        {
+          "name": "Static Lure",
+          "type": "Intelligence-Based",
+          "description": "The signal is not a broadcast. It is a lure.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 40%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Unnatural Observer",
         "description": "It watched you grow up. It is still watching.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Immune to ordinary Fear and Confusion",
-          "Has a 25% chance to evade incoming single-target attacks",
-          "Gains 10% paranormal damage whenever an enemy becomes confused, up to 30%",
-          "Deals 10% additional damage against confused enemies"
+          "On hit: 20% chance to inflict Confusion for two turns",
+          "Gains 10% damage whenever an enemy becomes confused, up to 30%",
+          "Has a 20% chance to evade incoming attacks"
         ]
       }
     },
@@ -2518,20 +2763,29 @@
           "effects": [
             "Attacks twice",
             "The second strike deals 60% damage",
-            "Inflicts Bleeding for three turns",
-            "Has a 25% chance to Stun"
+            "Inflicts Bleeding for three turns"
           ]
+        },
+        {
+          "name": "The Whisper",
+          "type": "Physical",
+          "description": "You hear the laugh before you see the knife.",
+          "effects": [
+            "Applies Fear for one turn",
+            "Grants Evasion for two turns",
+            "Increases speed by 20% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Killer's Giggle",
         "description": "You hear the laugh before you see the knife. It is already behind you.",
         "effect": [
-          "Has a 20% chance to evade incoming attacks",
-          "Reduces incoming physical damage by 15%",
-          "Regenerates 3% maximum HP each turn",
-          "Physical attacks deal 15% additional damage",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "On hit: 25% chance to inflict Bleeding for two turns",
+          "Has a 30% chance to evade incoming attacks",
+          "Deals 20% additional damage while below 50% HP"
         ]
       }
     },
@@ -2602,6 +2856,18 @@
             "Applies Confusion for two turns",
             "Ignores 35% of defense"
           ]
+        },
+        {
+          "name": "Blink",
+          "type": "Paranormal",
+          "description": "Do not blink.",
+          "effects": [
+            "Grants Evasion for two turns",
+            "Increases speed by 30% for two turns",
+            "Removes one negative status effect"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -2610,9 +2876,7 @@
         "effect": [
           "Has a 40% chance to evade incoming attacks",
           "Begins combat with Evasion",
-          "Reduces incoming damage by 20%",
-          "Physical attacks deal 10% additional damage",
-          "Deals 10% additional damage against immobilized enemies"
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -2683,17 +2947,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Polite Smile",
+          "type": "Paranormal",
+          "description": "It asks how you are doing. It already knows.",
+          "effects": [
+            "Applies Fear for two turns",
+            "Reduces enemy attack power by 25%",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Fear Incarnate",
         "description": "It smiles. The smile is the worst part. It is always the smile.",
         "effect": [
-          "Gains 10% paranormal damage whenever an enemy becomes frightened, up to 30%",
-          "Immune to ordinary fear",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 15% additional damage against frightened enemies",
-          "Paranormal attacks deal 10% additional damage"
+          "Gains 15% damage whenever an enemy becomes frightened, up to 30%",
+          "Deals 20% additional damage against frightened enemies",
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -2770,11 +3044,10 @@
         "name": "Absolute Invulnerability",
         "description": "It has been beaten, burned, and buried. It keeps coming back worse.",
         "effect": [
-          "Cannot be permanently defeated through conventional physical attacks",
-          "Reduces incoming physical damage by 25%",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Physical attacks deal 10% additional damage"
+          "Cannot be permanently defeated through conventional physical damage",
+          "Reduces incoming physical damage by 30%",
+          "Regenerates 5% maximum HP each turn",
+          "Deals 20% additional damage with multi-hit attacks"
         ]
       }
     },
@@ -2845,17 +3118,28 @@
             "Reduces physical defense by 30%",
             "Deals damage over three turns"
           ]
+        },
+        {
+          "name": "Plague Rat Swarm",
+          "type": "Paranormal",
+          "description": "One bite is a death sentence delivered in installments.",
+          "effects": [
+            "Applies Disease for three turns",
+            "Reduces enemy speed by 25%",
+            "Reduces enemy accuracy by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Rat Plague",
         "description": "One bite is a death sentence delivered in installments.",
         "effect": [
-          "Deals 15% additional damage against diseased enemies",
+          "On hit: 25% chance to inflict Disease for four turns",
+          "Deals 20% additional damage against diseased enemies",
           "Immune to ordinary disease",
-          "Regenerates 3% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against marked enemies"
+          "Regenerates 3% maximum HP each turn"
         ]
       }
     },
@@ -2932,11 +3216,9 @@
         "name": "Living Stone",
         "description": "It was a statue before it was a hunter. It intends to be a statue again.",
         "effect": [
+          "Cannot be permanently defeated",
           "Reduces incoming physical damage by 25%",
-          "Reduces incoming damage by 15%",
-          "Cannot be permanently defeated through ordinary physical attacks",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -3007,17 +3289,27 @@
             "Applies Cursed for three turns",
             "Applies Confusion for two turns"
           ]
+        },
+        {
+          "name": "Fixed Point Reset",
+          "type": "Intelligence-Based",
+          "description": "The timeline corrects itself. You are the error.",
+          "effects": [
+            "Removes one negative status effect",
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Fixed Point",
         "description": "It has already lived this fight. It is living it again.",
         "effect": [
-          "Gains 15% speed after successfully evading an attack",
-          "Has a 25% chance to evade incoming attacks",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Every third turn: +40% damage",
+          "Has a 30% chance to evade incoming attacks",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -3088,17 +3380,27 @@
             "Ignores 25% of defense",
             "Damages all enemies"
           ]
+        },
+        {
+          "name": "The Siren's Wail",
+          "type": "Paranormal",
+          "description": "The frequency is a frequency you cannot hear.",
+          "effects": [
+            "Applies Fear for two turns",
+            "Reduces enemy accuracy by 30%",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Siren's Call",
         "description": "The towers have ears. The towers have voices. The voices have heads.",
         "effect": [
-          "Deals 15% additional damage against frightened enemies",
-          "Immune to ordinary fear",
-          "Reduces incoming physical damage by 15%",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Physical attacks deal 10% additional damage"
+          "On hit: 20% chance to inflict Fear for two turns",
+          "Deals 20% additional damage against frightened enemies",
+          "Reduces incoming physical damage by 20%"
         ]
       }
     },
@@ -3169,6 +3471,18 @@
             "Has a 30% chance to apply Burning for two turns",
             "Applies Confusion for one turn"
           ]
+        },
+        {
+          "name": "Rubber Hose Dodge",
+          "type": "Physical",
+          "description": "The laws of cartoon violence apply to it and only to it.",
+          "effects": [
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns",
+            "Increases the next attack's damage by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -3177,9 +3491,8 @@
         "effect": [
           "Has a 30% chance to evade incoming attacks",
           "Begins combat with Evasion",
-          "Regenerates 3% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "Regenerates 4% maximum HP each turn",
+          "Deals 20% additional damage with multi-hit attacks"
         ]
       }
     },
@@ -3250,17 +3563,27 @@
             "The second strike deals 55% damage",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "Endless Marathon",
+          "type": "Physical",
+          "description": "The race is the horror. The finish is optional.",
+          "effects": [
+            "Grants Evasion for two turns",
+            "Increases speed by 30% for two turns",
+            "Increases the next attack's damage by 35%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Marathon",
         "description": "It has been running since the hospital closed. It does not stop.",
         "effect": [
-          "Gains 15% speed after successfully evading an attack",
-          "Has a 25% chance to evade incoming attacks",
-          "Regenerates 3% maximum HP each turn",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against slower enemies"
+          "Gains 20% speed after successfully evading an attack",
+          "Has a 30% chance to evade incoming attacks",
+          "Deals 20% additional damage while below 50% HP"
         ]
       }
     },
@@ -3331,17 +3654,27 @@
             "Has a 30% chance to Stun",
             "Ignores 25% of physical defense"
           ]
+        },
+        {
+          "name": "The Blank Gaze",
+          "type": "Paranormal",
+          "description": "The face is smooth where the eyes should be. It sees you anyway.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 40%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "No Eyes to Fear",
         "description": "It cannot see you. It does not need to. It knows where you are.",
         "effect": [
-          "Immune to ordinary fear",
-          "Reduces incoming damage by 15%",
-          "Has a 20% chance to evade incoming attacks",
-          "Deals 15% additional damage against confused enemies",
-          "Physical attacks deal 10% additional damage"
+          "On hit: 20% chance to inflict Confusion for two turns",
+          "Deals 20% additional damage against confused enemies",
+          "Has a 20% chance to evade incoming attacks"
         ]
       }
     },
@@ -3412,17 +3745,28 @@
             "Deals bonus damage to confused enemies",
             "Applies Cursed for two turns"
           ]
+        },
+        {
+          "name": "Corrupted Signal",
+          "type": "Intelligence-Based",
+          "description": "The words rearrange themselves when you read them.",
+          "effects": [
+            "Applies Confusion for three turns",
+            "Applies Cursed for two turns",
+            "Reduces enemy accuracy by 35%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Corrupted File",
         "description": "It is not a creature. It is a corruption with a name.",
         "effect": [
-          "Deals 15% additional damage against confused enemies",
-          "Immune to ordinary confusion",
+          "On hit: 25% chance to inflict Confusion for three turns",
+          "Deals 25% additional damage against confused enemies",
           "Reduces incoming damage by 20%",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Intelligence-Based attacks deal 10% additional damage"
+          "Regenerates 3% maximum HP each turn"
         ]
       }
     },
@@ -3493,17 +3837,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Eternal Dance",
+          "type": "Paranormal",
+          "description": "The music never stops. The dancers never tire.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 30%",
+            "Applies Fear for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Eternal Party",
         "description": "They have been dancing since the house was built. They will dance after you leave.",
         "effect": [
-          "Regenerates 4% maximum HP each turn",
-          "Gains 10% damage whenever an enemy becomes confused, up to 30%",
-          "Immune to ordinary fear",
-          "Deals 10% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Gains 15% damage whenever an enemy becomes confused, up to 30%",
+          "Deals 25% additional damage with area attacks",
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -3574,17 +3928,28 @@
             "Has a 35% chance to Stun",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Warm Embrace",
+          "type": "Physical",
+          "description": "The hug is warm. The hug is also the last thing you feel.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Fear for two turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Big Hug",
         "description": "The hug is warm. The hug is also the last thing you feel.",
         "effect": [
-          "Reduces incoming physical damage by 20%",
-          "Immune to ordinary fear",
-          "Cannot be permanently defeated through ordinary physical damage",
-          "Physical attacks deal 15% additional damage",
-          "Deals 15% additional damage against immobilized enemies"
+          "Cannot be permanently defeated through conventional physical damage",
+          "Reduces incoming physical damage by 30%",
+          "Counterattacks deal 25% of its strength",
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -3653,20 +4018,30 @@
           "effects": [
             "Sacrifices 10% of current HP",
             "Damages all enemies",
-            "Has a 35% chance to Stun",
-            "Applies Cursed for two turns"
+            "Has a 35% chance to Stun"
           ]
+        },
+        {
+          "name": "The Trapper's Design",
+          "type": "Intelligence-Based",
+          "description": "He built the trap. He is the trap. He is also the hunter.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Cursed for two turns",
+            "Reduces enemy speed by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Puppeteer",
         "description": "He built the traps. He is the trap. He is also the hunter.",
         "effect": [
-          "Trap abilities deal 25% additional damage",
-          "Has exceptionally low resistance to direct physical attacks",
-          "Reduces incoming damage by 15%",
+          "Trap abilities deal 30% additional damage",
+          "Has low resistance to direct physical damage",
           "Intelligence-Based attacks deal 10% additional damage",
-          "Deals 10% additional damage against immobilized enemies"
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -3737,17 +4112,27 @@
             "Deals bonus damage to confused enemies",
             "Applies Cursed for two turns"
           ]
+        },
+        {
+          "name": "The Black Tide",
+          "type": "Paranormal",
+          "description": "It seeps out of the walls and the walls are never clean again.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Prevents enemy healing for two turns",
+            "Reduces enemy accuracy by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Living Ink",
         "description": "It seeps out of the walls and the walls are never clean again.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
-          "Deals 15% additional damage against confused enemies",
-          "Immune to ordinary poison",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "On hit: 20% chance to inflict Curse for three turns",
+          "Deals 20% additional damage to enemies suffering damage over time",
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -3818,17 +4203,27 @@
             "The second strike deals 60% damage",
             "Ignores 20% of physical defense"
           ]
+        },
+        {
+          "name": "Grandma's Tea",
+          "type": "Physical",
+          "description": "Sit down, drink your tea, and stop running.",
+          "effects": [
+            "Restores 20% maximum HP",
+            "Removes one negative status effect",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Surprisingly Spry",
         "description": "She has been chasing you for forty years. She is not tired.",
         "effect": [
-          "Gains 20% speed after successfully evading an attack",
-          "Has a 20% chance to evade incoming attacks",
-          "Regenerates 3% maximum HP each turn",
-          "Physical attacks deal 10% additional damage",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "While below 30% HP: gains Evasion",
+          "Gains 15% speed after successfully evading an attack",
+          "Has a 30% chance to evade incoming attacks"
         ]
       }
     },
@@ -3899,17 +4294,28 @@
             "The second strike deals 55% damage",
             "Has a 25% chance to Stun"
           ]
+        },
+        {
+          "name": "The Principal's List",
+          "type": "Intelligence-Based",
+          "description": "Your name is on the list. The list is forever.",
+          "effects": [
+            "Applies Cursed for two turns",
+            "Disables one random active ability for two turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Detention Escalation",
         "description": "Every rule you break makes him faster. He brings a ruler.",
         "effect": [
+          "Gains 4% damage each turn, up to 35%",
           "Gains 15% speed after successfully evading an attack",
-          "Has a 20% chance to evade incoming attacks",
-          "Immune to ordinary fear",
-          "Physical attacks deal 10% additional damage",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Has a 25% chance to evade incoming attacks",
+          "Physical attacks deal 10% additional damage"
         ]
       }
     },
@@ -3978,20 +4384,30 @@
           "effects": [
             "Sacrifices 25% of current HP",
             "Damages all enemies",
-            "Ignores 30% of defense",
-            "Has a 30% chance to Stun"
+            "Ignores 30% of defense"
           ]
+        },
+        {
+          "name": "Tyrant Protocol",
+          "type": "Physical",
+          "description": "It was built to end resistances. It does not distinguish between them.",
+          "effects": [
+            "Disables one random active ability for two turns",
+            "Reduces enemy accuracy by 35%",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "Tyrant Protocol",
         "description": "It was built to end resistances. It does not distinguish between them.",
         "effect": [
+          "Gains 5% damage each turn, up to 45%",
+          "Each knockout: +5% damage",
           "Reduces incoming physical damage by 20%",
-          "Regenerates 4% maximum HP each turn",
-          "Immune to ordinary poison",
-          "Physical attacks deal 15% additional damage",
-          "Gains 5% damage each turn, up to 25%"
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -4062,6 +4478,18 @@
             "The second strike deals 60% damage",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Nightmare's Edge",
+          "type": "Physical",
+          "description": "He does not run. He does not stop. He does not sleep.",
+          "effects": [
+            "Marks the target for three turns",
+            "Applies Fear for two turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -4069,10 +4497,8 @@
         "description": "He does not run. He does not stop. He does not sleep.",
         "effect": [
           "Reduces incoming damage by 20%",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against enemies below 40% HP",
-          "Physical attacks deal 15% additional damage",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Deals 25% additional damage while below 50% HP",
+          "Physical attacks deal 15% additional damage"
         ]
       }
     },
@@ -4143,17 +4569,27 @@
             "Ignores 25% of physical defense",
             "Has a 25% chance to attack twice"
           ]
+        },
+        {
+          "name": "The Huntress's Trap",
+          "type": "Physical",
+          "description": "She set this before you ever knew she was coming.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Cursed for two turns",
+            "Reduces enemy speed by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Huntress",
         "description": "She has been hunting since before the outbreak. She is still hunting.",
         "effect": [
-          "Gains 20% speed after successfully evading an attack",
-          "Has a 25% chance to evade incoming attacks",
-          "Regenerates 4% maximum HP each turn",
-          "Physical attacks deal 15% additional damage",
-          "Deals 15% additional damage against enemies below 50% HP"
+          "While below 40% HP: gains Evasion",
+          "Gains 15% speed after successfully evading an attack",
+          "Has a 30% chance to evade incoming attacks"
         ]
       }
     },
@@ -4225,17 +4661,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Sacrament",
+          "type": "Paranormal",
+          "description": "The wine is not wine. The bread is not bread.",
+          "effects": [
+            "Prevents enemy healing for two turns",
+            "Applies Cursed for three turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Demon Nun",
         "description": "The veil is a lie. The prayers are a leash.",
         "effect": [
-          "Gains 10% damage whenever an enemy receives a debuff, up to 30%",
-          "Immune to ordinary fear",
-          "Reduces incoming paranormal damage by 20%",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Gains 12% damage whenever an enemy receives a debuff, up to 30%",
+          "Reduces incoming paranormal damage by 25%",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -4306,17 +4752,27 @@
             "Applies Cursed for three turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "Possessed",
+          "type": "Paranormal",
+          "description": "She sits in the corner. She is always aware of where you are.",
+          "effects": [
+            "Applies Confusion for two turns",
+            "Steals one positive buff",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Possessed",
         "description": "She sits in the corner. She is always aware of where you are.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "On hit: 15% chance to inflict Confusion for two turns",
+          "Deals 20% additional damage against immobilized enemies",
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -4387,17 +4843,27 @@
             "Deals bonus damage to confused enemies",
             "Applies Cursed for two turns"
           ]
+        },
+        {
+          "name": "The Dollmaker's Mark",
+          "type": "Paranormal",
+          "description": "She made the dolls. The dolls make the victims.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Marks the target for three turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Witch of Hill House",
         "description": "She hung herself in the house. The house kept her.",
         "effect": [
-          "Gains 10% paranormal damage whenever an enemy becomes frightened, up to 30%",
-          "Immune to ordinary confusion",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 15% additional damage against confused enemies",
-          "Paranormal attacks deal 10% additional damage"
+          "Gains 15% damage whenever an enemy becomes frightened, up to 30%",
+          "Paranormal attacks deal 15% additional damage",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -4468,17 +4934,27 @@
             "The second strike deals 55% damage",
             "Ignores 30% of physical defense"
           ]
+        },
+        {
+          "name": "The Naughty List",
+          "type": "Physical",
+          "description": "He punishes the naughty. You have been very naughty.",
+          "effects": [
+            "Marks the target for three turns",
+            "Applies Fear for two turns",
+            "Reduces enemy speed by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Christmas Demon",
         "description": "He punishes the naughty. He is always in season.",
         "effect": [
-          "Reduces incoming physical damage by 20%",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against enemies below 40% HP",
-          "Physical attacks deal 15% additional damage",
-          "Deals 10% additional damage against immobilized enemies"
+          "Reduces incoming physical damage by 25%",
+          "Deals 25% additional damage against enemies below 40% HP",
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -4549,17 +5025,27 @@
             "Applies Cursed for two turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Floating Head",
+          "type": "Paranormal",
+          "description": "The head detaches. The body keeps walking. The head is the dangerous part.",
+          "effects": [
+            "Applies Fear for two turns",
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Floating Head",
         "description": "The head detaches. The body keeps walking. The head is the dangerous part.",
         "effect": [
-          "Gains 20% speed after successfully evading an attack",
-          "Has a 25% chance to evade incoming attacks",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against frightened enemies"
+          "Gains 15% speed after successfully evading an attack",
+          "Has a 30% chance to evade incoming attacks",
+          "Deals 20% additional damage against frightened enemies"
         ]
       }
     },
@@ -4630,17 +5116,27 @@
             "Deals bonus damage to enemies suffering Fear",
             "Applies Cursed for two turns"
           ]
+        },
+        {
+          "name": "The Lament",
+          "type": "Paranormal",
+          "description": "She sings for the dead. You are next.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Prevents enemy healing for two turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Banshee's Cry",
         "description": "The cry is a death sentence delivered at the speed of sound.",
         "effect": [
-          "Gains 10% damage whenever an enemy becomes frightened, up to 30%",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against frightened enemies",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Gains 15% damage whenever an enemy becomes frightened, up to 30%",
+          "Deals 25% additional damage against frightened enemies",
+          "Deals 15% additional damage against confused enemies"
         ]
       }
     },
@@ -4711,17 +5207,28 @@
             "The second strike deals 55% damage",
             "Restores HP equal to 20% of damage dealt"
           ]
+        },
+        {
+          "name": "The Detached Head",
+          "type": "Paranormal",
+          "description": "The head detaches and hunts alone. The body is just transportation.",
+          "effects": [
+            "Applies Cursed for two turns",
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Strzyga",
         "description": "The head detaches and hunts alone. The body is just transportation.",
         "effect": [
-          "Regenerates 5% maximum HP each turn",
-          "Deals 15% additional damage against diseased enemies",
+          "On hit: 20% chance to inflict Disease for three turns",
+          "Deals 20% additional damage against diseased enemies",
           "Immune to ordinary poison",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -4791,20 +5298,29 @@
           "effects": [
             "Damages all enemies",
             "Ignores 35% of defense",
-            "Applies Fear for two turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Old Tithe",
+          "type": "Paranormal",
+          "description": "Forged from irreconcilable anomalies and fractured minds, its crown is condensed dread.",
+          "effects": [
+            "Steals one positive buff",
+            "Applies Cursed for three turns",
+            "Marks the target for three turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Scarlet Crown",
         "description": "Forged from irreconcilable anomalies and fractured minds, its crown is condensed dread.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Cannot be permanently defeated through ordinary physical damage",
-          "Gains 10% damage whenever an enemy receives a debuff, up to 30%",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 25%",
+          "Cannot be permanently defeated",
+          "Gains 10% damage whenever an enemy receives a debuff, up to 30%"
         ]
       }
     },
@@ -4875,17 +5391,27 @@
             "Applies Cursed for three turns",
             "Ignores 35% of defense"
           ]
+        },
+        {
+          "name": "The Waiter's Service",
+          "type": "Paranormal",
+          "description": "It has been waiting tables for longer than the Foundation has existed.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Disables one random active ability for two turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Waiter",
         "description": "It has been waiting tables for longer than the Foundation has existed.",
         "effect": [
-          "Gains 15% damage whenever an enemy receives a debuff, up to 30%",
+          "Gains 10% damage whenever an enemy receives a debuff, up to 30%",
           "Immune to ordinary confusion",
-          "Regenerates 4% maximum HP each turn",
-          "Deals 10% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Regenerates 4% maximum HP each turn"
         ]
       }
     },
@@ -4957,17 +5483,27 @@
             "Damages all enemies",
             "Deals bonus damage to enemies suffering Madness"
           ]
+        },
+        {
+          "name": "Redacted",
+          "type": "Intelligence-Based",
+          "description": "The file on you is classified. The classification is a weapon.",
+          "effects": [
+            "Disables one random active ability for two turns",
+            "Applies Confusion for two turns",
+            "Reduces enemy accuracy by 35%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Architect",
         "description": "It drew the shape of you before you existed. It draws it again now.",
         "effect": [
+          "All attacks ignore 15% of defense",
           "Gains 15% damage whenever an enemy becomes confused, up to 30%",
-          "Immune to ordinary confusion",
-          "Reduces incoming damage by 20%",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Reduces incoming damage by 20%"
         ]
       }
     },
@@ -5039,6 +5575,18 @@
             "Applies Fear for two turns",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Gallows Decree",
+          "type": "Paranormal",
+          "description": "He rules from the noose. The noose is the throne.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Immobilizes the target",
+            "Reduces enemy speed by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -5046,10 +5594,8 @@
         "description": "He rules from the noose. The noose is the throne.",
         "effect": [
           "Reduces incoming damage by 25%",
-          "Immune to ordinary fear",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Paranormal attacks deal 10% additional damage"
+          "Deals 20% additional damage while below 50% HP",
+          "Paranormal attacks deal 15% additional damage"
         ]
       }
     },
@@ -5119,15 +5665,27 @@
             "Ignores 45% of defense",
             "Disables all enemy buffs"
           ]
+        },
+        {
+          "name": "The Unmoving Order",
+          "type": "Paranormal",
+          "description": "Intellect, order, stagnation — the divine blueprint of the Machine.",
+          "effects": [
+            "Applies Cursed for two turns",
+            "Reduces enemy speed by 30%",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Unmoving Machine",
         "description": "It does not change — it only calculates.",
         "effect": [
-          "Reduces all incoming damage by 35%",
+          "Reduces incoming damage by 35%",
           "Regenerates 6% maximum HP each turn",
-          "Cannot be permanently defeated through conventional physical attacks"
+          "Cannot be permanently defeated"
         ]
       }
     },
@@ -5196,6 +5754,18 @@
             "Ignores 45% of defense",
             "Applies Madness for three turns"
           ]
+        },
+        {
+          "name": "The Beast Within",
+          "type": "Paranormal",
+          "description": "Instinct, chaos, evolution — the divine blueprint of the Flesh.",
+          "effects": [
+            "Applies Cursed for two turns",
+            "Increases attack power by 30% for two turns",
+            "Reduces enemy accuracy by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -5203,8 +5773,8 @@
         "description": "It is older than order — and it will outgrow every cage.",
         "effect": [
           "Gains 10% damage whenever an enemy receives a debuff, up to 30%",
-          "Regenerates 8% maximum HP each turn",
-          "Cannot be permanently defeated through ordinary physical damage"
+          "Regenerates 6% maximum HP each turn",
+          "Cannot be permanently defeated"
         ]
       }
     },
@@ -5273,21 +5843,31 @@
           "description": "The end of the ledger. The end of the name.",
           "effects": [
             "Damages all enemies",
-            "Applies Cursed for four turns",
             "Ignores 40% of all defenses",
             "Deals bonus damage to enemies below 50% HP"
           ]
+        },
+        {
+          "name": "The Reaper's Due",
+          "type": "Paranormal",
+          "description": "Every life has a harvest date. Death keeps the calendar.",
+          "effects": [
+            "Marks the target for three turns",
+            "Applies Cursed for three turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Reaper's Due",
         "description": "Every life has a harvest date. Death keeps the calendar.",
         "effect": [
-          "Deals 15% additional damage against enemies below 40% HP",
+          "Deals 30% additional damage against enemies below 40% HP",
+          "Deals 15% additional damage against marked enemies",
           "Reduces incoming damage by 25%",
-          "Regenerates 5% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against marked enemies"
+          "Regenerates 5% maximum HP each turn"
         ]
       }
     },
@@ -5356,20 +5936,30 @@
           "effects": [
             "Damages all enemies",
             "Applies Poison for four turns",
-            "Applies Madness for three turns",
             "Ignores 45% of all defenses"
           ]
+        },
+        {
+          "name": "The Deep's Call",
+          "type": "Paranormal",
+          "description": "Every ocean on every world answers.",
+          "effects": [
+            "Applies Disease for three turns",
+            "Prevents enemy healing for two turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Deep God",
         "description": "The ocean is his body. You are the tide.",
         "effect": [
-          "Reduces incoming damage by 40%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Poison, Disease, and Corrosion",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 20% additional damage against confused enemies"
         ]
       }
     },
@@ -5438,20 +6028,30 @@
           "effects": [
             "Damages all enemies",
             "Applies Madness for three turns",
-            "Applies Cursed for three turns",
             "Ignores 40% of all defenses"
           ]
+        },
+        {
+          "name": "The Dark Ritual",
+          "type": "Paranormal",
+          "description": "He abandoned his body to become something worse.",
+          "effects": [
+            "Applies Madness for two turns",
+            "Disables one random active ability for two turns",
+            "Applies Cursed for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Ascended Tyrant",
         "description": "He abandoned his body to become something worse. He became the worse part.",
         "effect": [
-          "Reduces incoming damage by 40%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Fear, Confusion, Poison, and Bleeding",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 20% additional damage against enemies below 50% HP"
         ]
       }
     },
@@ -5522,17 +6122,27 @@
             "Applies Cursed for three turns",
             "Ignores 40% of all defenses"
           ]
+        },
+        {
+          "name": "The Rewrite",
+          "type": "Intelligence-Based",
+          "description": "She wrote the world. She is rewriting it now.",
+          "effects": [
+            "Steals one positive buff",
+            "Applies Confusion for two turns",
+            "Disables one random active ability for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Game God",
         "description": "She wrote the world. She is rewriting it now.",
         "effect": [
-          "Reduces incoming damage by 30%",
           "Immune to ordinary status effects",
-          "Gains 10% damage whenever an enemy becomes confused, up to 30%",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Gains 15% damage whenever an enemy becomes confused, up to 30%",
+          "Deals 25% additional damage against confused enemies"
         ]
       }
     },
@@ -5603,17 +6213,28 @@
             "Applies Confusion for two turns",
             "Deals bonus damage to confused enemies"
           ]
+        },
+        {
+          "name": "The Glitch",
+          "type": "Physical",
+          "description": "He is not a player. He is the error the game made when it tried to be a god.",
+          "effects": [
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns",
+            "Removes one negative status effect"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Glitch",
         "description": "He is not a player. He is the error the game made when it tried to be a god.",
         "effect": [
-          "Has a 25% chance to evade incoming attacks",
+          "Has a 30% chance to evade incoming attacks",
           "Gains 15% speed after successfully evading an attack",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "On hit: 15% chance to inflict Confusion for two turns",
+          "Deals 15% additional damage against confused enemies"
         ]
       }
     },
@@ -5684,17 +6305,27 @@
             "Deals bonus damage to enemies below 50% HP",
             "Applies Fear for two turns"
           ]
+        },
+        {
+          "name": "Death's Door",
+          "type": "Paranormal",
+          "description": "Death is not an end. It is a promotion.",
+          "effects": [
+            "Applies Cursed for two turns",
+            "Marks the target for three turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Reaper's Blessing",
         "description": "Death is not an end. It is a promotion.",
         "effect": [
-          "Deals 15% additional damage against enemies below 40% HP",
-          "Reduces incoming damage by 20%",
-          "Regenerates 5% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against marked enemies"
+          "Deals 30% additional damage against enemies below 40% HP",
+          "Reduces incoming damage by 25%",
+          "Regenerates 5% maximum HP each turn"
         ]
       }
     },
@@ -5763,20 +6394,30 @@
           "effects": [
             "Damages all enemies",
             "Applies Poison for five turns",
-            "Applies Madness for three turns",
             "Ignores 50% of all defenses"
           ]
+        },
+        {
+          "name": "Abyssal Deep",
+          "type": "Paranormal",
+          "description": "The sea is not his domain. The sea is his body.",
+          "effects": [
+            "Applies Poison for three turns",
+            "Prevents enemy healing for two turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Sea Beast",
         "description": "The sea is not his domain. The sea is his body.",
         "effect": [
-          "Reduces incoming damage by 45%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Poison, Disease, and Corrosion",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 20% additional damage with area attacks"
         ]
       }
     },
@@ -5845,20 +6486,30 @@
           "effects": [
             "Damages all enemies",
             "Applies Madness for three turns",
-            "Applies Cursed for four turns",
             "Ignores 50% of all defenses"
           ]
+        },
+        {
+          "name": "The Swarm",
+          "type": "Paranormal",
+          "description": "The flies are not insects. They are the sin made visible.",
+          "effects": [
+            "Applies Poison for three turns",
+            "Reduces enemy accuracy by 30%",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Lord of the Flies",
         "description": "The flies are not insects. They are the sin made visible.",
         "effect": [
-          "Reduces incoming damage by 45%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Poison, Disease, and Corrosion",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 25% additional damage with area attacks"
         ]
       }
     },
@@ -5929,17 +6580,28 @@
             "Applies Cursed for four turns",
             "Ignores 45% of all defenses"
           ]
+        },
+        {
+          "name": "The Adversary's Bargain",
+          "type": "Paranormal",
+          "description": "The price is everything. The terms are non-negotiable.",
+          "effects": [
+            "Steals one positive buff",
+            "Applies Cursed for three turns",
+            "Disables one random active ability for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Adversary",
         "description": "He is not evil. He is the necessary opposition. The opposition is necessary.",
         "effect": [
-          "Reduces incoming damage by 45%",
-          "Regenerates 8% maximum HP each turn",
-          "Immune to Fear, Confusion, Poison, and Bleeding",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 30%",
+          "Regenerates 6% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 30% additional damage against enemies below 50% HP"
         ]
       }
     },
@@ -6010,17 +6672,27 @@
             "Deals bonus damage to enemies below 50% HP",
             "Has a 25% chance to attack twice"
           ]
+        },
+        {
+          "name": "The Collection",
+          "type": "Physical",
+          "description": "He is not a killer. He is a collector. The collection is people.",
+          "effects": [
+            "Steals one positive buff",
+            "Marks the target for three turns",
+            "Reduces enemy accuracy by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Yuppie Psychopath",
         "description": "He is not a killer. He is a collector. The collection is people.",
         "effect": [
-          "Gains 10% damage whenever an enemy becomes confused, up to 30%",
-          "Immune to ordinary confusion",
-          "Reduces incoming damage by 15%",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "While below 50% HP: gains Haste",
+          "Deals 25% additional damage while below 50% HP",
+          "Reduces incoming damage by 15%"
         ]
       }
     },
@@ -6092,6 +6764,18 @@
             "Damages all enemies",
             "Deals bonus damage to confused enemies"
           ]
+        },
+        {
+          "name": "Protocol",
+          "type": "Intelligence-Based",
+          "description": "She is the perfect assistant. The assistant is perfect.",
+          "effects": [
+            "Disables one random active ability for two turns",
+            "Applies Confusion for two turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
@@ -6099,10 +6783,9 @@
         "description": "She is the perfect assistant. The assistant is perfect.",
         "effect": [
           "Gains 15% damage whenever an enemy becomes confused, up to 30%",
-          "Immune to ordinary confusion",
+          "Deals 25% additional damage against confused enemies",
           "Reduces incoming damage by 20%",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "25% chance to cleanse a debuff when hit"
         ]
       }
     },
@@ -6173,17 +6856,28 @@
             "The second strike deals 55% damage",
             "Has a 20% chance to Stun"
           ]
+        },
+        {
+          "name": "Scrap Trap",
+          "type": "Intelligence-Based",
+          "description": "He is small. He is fast. He is everywhere at once.",
+          "effects": [
+            "Immobilizes the target",
+            "Grants Evasion for two turns",
+            "Increases speed by 25% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Goblin",
         "description": "He is small. He is fast. He is everywhere at once.",
         "effect": [
-          "Gains 15% speed after successfully evading an attack",
-          "Has a 25% chance to evade incoming attacks",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "25% chance to cleanse a debuff when hit",
+          "Has a 30% chance to evade incoming attacks",
+          "Deals 15% additional damage against immobilized enemies",
+          "Gains 15% speed after successfully evading an attack"
         ]
       }
     },
@@ -6254,16 +6948,26 @@
             "The second strike deals 55% damage",
             "Has a 25% chance to Stun"
           ]
+        },
+        {
+          "name": "The Click",
+          "type": "Physical",
+          "description": "You hear the click before you see the teeth.",
+          "effects": [
+            "Applies Disease for two turns",
+            "Immobilizes the target",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Clicker",
         "description": "You hear the click before you see the teeth.",
         "effect": [
-          "Immune to ordinary fear",
-          "Reduces incoming damage by 10%",
+          "On hit: 20% chance to inflict Disease for two turns",
           "Deals 15% additional damage against immobilized enemies",
-          "Deals 10% additional damage against enemies below 50% HP",
           "Physical attacks deal 10% additional damage"
         ]
       }
@@ -6335,17 +7039,27 @@
             "Applies Cursed for three turns",
             "Ignores 35% of defense"
           ]
+        },
+        {
+          "name": "Ovipositor",
+          "type": "Paranormal",
+          "description": "It attaches. It does not let go. It is the last thing you feel.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Immobilizes the target",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Facehugger",
         "description": "It attaches. It does not let go. It is the last thing you feel.",
         "effect": [
-          "Immune to ordinary poison",
-          "Reduces incoming damage by 15%",
+          "On hit: 25% chance to inflict Curse for three turns",
           "Deals 15% additional damage against immobilized enemies",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Immune to ordinary poison"
         ]
       }
     },
@@ -6416,17 +7130,27 @@
             "Has a 25% chance to Stun",
             "Applies Immobilized for one turn"
           ]
+        },
+        {
+          "name": "Acid Slick",
+          "type": "Paranormal",
+          "description": "It spreads. It does not stay in one place.",
+          "effects": [
+            "Applies Corrosion for two turns",
+            "Reduces enemy speed by 30%",
+            "Reduces enemy accuracy by 20%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Blob (Small)",
         "description": "It is small. It is fast. It is everywhere at once.",
         "effect": [
-          "Reduces incoming damage by 10%",
-          "Regenerates 2% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "On hit: 15% chance to inflict Corrosion for two turns",
+          "Deals 15% additional damage against immobilized enemies",
+          "Regenerates 2% maximum HP each turn"
         ]
       }
     },
@@ -6497,17 +7221,27 @@
             "Has a 30% chance to Stun",
             "Applies Immobilized for one turn"
           ]
+        },
+        {
+          "name": "Blob Grab",
+          "type": "Physical",
+          "description": "It splits. It does not lose mass.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Corrosion for two turns",
+            "Reduces enemy speed by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Blob (Medium)",
         "description": "It is bigger. It is faster. It is everywhere at once.",
         "effect": [
-          "Reduces incoming damage by 15%",
-          "Regenerates 3% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "On hit: 20% chance to inflict Corrosion for three turns",
+          "Deals 20% additional damage to enemies suffering damage over time",
+          "Regenerates 3% maximum HP each turn"
         ]
       }
     },
@@ -6578,17 +7312,28 @@
             "Has a 35% chance to Stun",
             "Applies Immobilized for two turns"
           ]
+        },
+        {
+          "name": "Blob Crush",
+          "type": "Physical",
+          "description": "The floor is not load-bearing anymore.",
+          "effects": [
+            "Immobilizes the target",
+            "Applies Cursed for two turns",
+            "Reduces enemy attack power by 25%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Blob (Big)",
         "description": "It is big. It is faster. It is everywhere at once.",
         "effect": [
+          "On hit: 20% chance to inflict Corrosion for three turns",
           "Reduces incoming damage by 20%",
           "Regenerates 4% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -6659,17 +7404,28 @@
             "Has a 40% chance to Stun",
             "Applies Immobilized for two turns"
           ]
+        },
+        {
+          "name": "Blob Wall",
+          "type": "Physical",
+          "description": "It absorbs what it touches. It does not let go.",
+          "effects": [
+            "Grants a shield equal to 35% of maximum HP",
+            "Reduces incoming damage by 15% for two turns",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Blob (Large)",
         "description": "It is large. It is faster. It is everywhere at once.",
         "effect": [
+          "On hit: 25% chance to inflict Corrosion for four turns",
           "Reduces incoming damage by 25%",
           "Regenerates 5% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "Deals 20% additional damage while below 50% HP"
         ]
       }
     },
@@ -6740,17 +7496,28 @@
             "Has a 45% chance to Stun",
             "Applies Immobilized for three turns"
           ]
+        },
+        {
+          "name": "Blob Regeneration",
+          "type": "Paranormal",
+          "description": "It is already reforming. It was never really gone.",
+          "effects": [
+            "Restores 25% maximum HP",
+            "Removes one negative status effect",
+            "Grants Evasion for one turn"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Blob (Huge)",
         "description": "It is huge. It is faster. It is everywhere at once.",
         "effect": [
+          "On hit: 30% chance to inflict Corrosion for four turns",
           "Reduces incoming damage by 30%",
           "Regenerates 6% maximum HP each turn",
-          "Deals 10% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies",
-          "Deals 10% additional damage against confused enemies"
+          "Cannot be permanently defeated"
         ]
       }
     },
@@ -6821,17 +7588,28 @@
             "Applies Madness for three turns",
             "Ignores 40% of all defenses"
           ]
+        },
+        {
+          "name": "The Hive Mind",
+          "type": "Paranormal",
+          "description": "She is the mother. The mother is the end.",
+          "effects": [
+            "Applies Cursed for three turns",
+            "Disables one random active ability for two turns",
+            "Reduces enemy accuracy by 30%"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Queen",
         "description": "She is the mother. The mother is the end.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Regenerates 6% maximum HP each turn",
-          "Immune to Poison, Disease, and Corrosion",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against confused enemies"
+          "Reduces incoming damage by 25%",
+          "Regenerates 5% maximum HP each turn",
+          "Immune to Poison, Disease, and Cold",
+          "Deals 20% additional damage against immobilized enemies"
         ]
       }
     },
@@ -6902,17 +7680,27 @@
             "Applies Madness for three turns",
             "Ignores 40% of all defenses"
           ]
+        },
+        {
+          "name": "The Mirror",
+          "type": "Paranormal",
+          "description": "She appears in the mirror. The mirror is the weapon.",
+          "effects": [
+            "Applies Confusion for three turns",
+            "Grants Evasion for two turns",
+            "Increases speed by 20% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Mirror Witch",
         "description": "She appears in the mirror. The mirror is the weapon.",
         "effect": [
-          "Gains 10% damage whenever an enemy becomes confused, up to 30%",
-          "Immune to ordinary confusion",
-          "Reduces incoming damage by 20%",
-          "Deals 15% additional damage against confused enemies",
-          "Deals 10% additional damage against enemies below 50% HP"
+          "Gains 15% damage whenever an enemy becomes confused, up to 30%",
+          "Deals 25% additional damage against confused enemies",
+          "Reduces incoming damage by 20%"
         ]
       }
     },
@@ -6983,17 +7771,27 @@
             "Ignores 40% of physical defense",
             "Has a 40% chance to Stun"
           ]
+        },
+        {
+          "name": "Stone Bulwark",
+          "type": "Physical",
+          "description": "It is stone. It is older than the mountain. It is the mountain.",
+          "effects": [
+            "Grants a shield equal to 40% of maximum HP",
+            "Reflects 30% of damage taken for two turns",
+            "Reduces incoming damage by 15% for two turns"
+          ],
+          "base-damage": 0,
+          "scaling": []
         }
       ],
       "passive": {
         "name": "The Golem",
         "description": "It is stone. It is older than the mountain. It is the mountain.",
         "effect": [
-          "Reduces incoming damage by 30%",
-          "Regenerates 6% maximum HP each turn",
-          "Reflects 25% of damage taken as true damage",
-          "Deals 15% additional damage against enemies below 50% HP",
-          "Deals 10% additional damage against immobilized enemies"
+          "Reduces incoming damage by 20%",
+          "Regenerates 4% maximum HP each turn",
+          "Reflects 25% of damage taken"
         ]
       }
     }

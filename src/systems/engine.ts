@@ -40,6 +40,7 @@ interface CState extends Combatant {
   lastHitType: string | null;
   actionDamage: number;
   rampStacks: number;
+  killStacks: number;
   planCache: Map<string, MovePlan>;
   effectiveMaxHp(): number;
 }
@@ -104,6 +105,7 @@ function makeCombatant(
     lastHitType: null,
     actionDamage: 0,
     rampStacks: 0,
+    killStacks: 0,
     planCache: new Map(),
     effectiveMaxHp: () => effectiveMaxHp(c),
   };
@@ -487,6 +489,15 @@ export class Battle {
         this.heal(c, Math.round(c.effectiveMaxHp() * c.passiveMods.regenWhileEnemyConfusedPct), 'regen');
       }
     }
+    // signature: cornered fighter surges while nearly dead
+    const ls = c.passiveMods.lastStand;
+    if (ls && c.hp / c.effectiveMaxHp() < ls.below && !has(c, ls.kind)) {
+      applyStatus(this, c, {
+        kind: ls.kind, label: ls.label, magnitude: ls.magnitude,
+        turns: ls.turns, chance: 1,
+      }, c);
+      this.logMsg(`${c.name} is cornered — ${ls.label} surges!`, c.side === 'player' ? 'good' : 'bad');
+    }
   }
 
   private pickEnemyAbility(c: CState): AbilityDef | null {
@@ -587,6 +598,7 @@ export class Battle {
         if (target.alive && target !== c) {
           // on-hit debuffs & effects
           this.applyOnHitEffects(c, target, ability, plan);
+          this.applyPassiveOnHit(c, target, ability);
         }
       }
       c.firstAttackUsed = true;
@@ -689,6 +701,23 @@ export class Battle {
     if (att.passiveMods.rampPerTurnPct > 0 && att.rampStacks > 0) {
       dmg *= 1 + Math.min(att.rampStacks * att.passiveMods.rampPerTurnPct, att.passiveMods.rampMaxPct);
     }
+    // every-Nth-turn burst (SCP-939's loop, Pyramid Head's judgment)
+    if (att.passiveMods.everyNthTurnEvery > 0 &&
+        (att.rampStacks + 1) % att.passiveMods.everyNthTurnEvery === 0) {
+      dmg *= 1 + att.passiveMods.everyNthTurnPct;
+    }
+    // first turn of combat
+    if (att.rampStacks === 0 && att.passiveMods.firstTurnDamagePct > 0) {
+      dmg *= 1 + att.passiveMods.firstTurnDamagePct;
+    }
+    // per-knockout ramp (Wendigo's hunger, Nemesis's momentum)
+    if (att.killStacks > 0 && att.passiveMods.killRampPct > 0) {
+      dmg *= 1 + att.killStacks * att.passiveMods.killRampPct;
+    }
+    // area / multi-hit specialization
+    if (plan.all && att.passiveMods.aoeDamageDealtMult > 0) dmg *= 1 + att.passiveMods.aoeDamageDealtMult;
+    if (plan.hits.filter((h) => h > 0).length > 1 && att.passiveMods.multiHitDamageDealtMult > 0)
+      dmg *= 1 + att.passiveMods.multiHitDamageDealtMult;
     // per-type damage bonuses
     if (ability.type === 'Physical') dmg *= att.passiveMods.physDamageDealtMult;
     if (ability.type === 'Intelligence-Based') dmg *= att.passiveMods.intDamageDealtMult;
@@ -700,7 +729,7 @@ export class Battle {
     }
     // defender damage-taken modifiers
     let taken = dmg;
-    const pierce = plan.piercePct;
+    const pierce = Math.max(plan.piercePct, att.passiveMods.passivePiercePct || 0);
     for (const s of def.statuses) {
       if (s.kind === 'defDown' || s.kind === 'defUp') {
         const eff = s.magnitude * (1 - pierce);
@@ -733,6 +762,10 @@ export class Battle {
     if (def.passiveMods.lowHpTakenMult &&
         def.hp / def.effectiveMaxHp() < def.passiveMods.lowHpTakenMult.below) {
       taken *= def.passiveMods.lowHpTakenMult.takenMult;
+    }
+    // bonus vs enemies already suffering damage over time
+    if (att.passiveMods.bonusVsDotPct > 0 && def.statuses.some((s) => s.kind === 'dot')) {
+      taken *= 1 + att.passiveMods.bonusVsDotPct;
     }
     // pierce also cuts into the defender's innate resistances
     const pierceResist = (mult: number) => 1 - (1 - mult) * (1 - pierce);
@@ -787,6 +820,36 @@ export class Battle {
     }
   }
 
+  // Signature passive procs — fire once per damaging move use, after hit effects
+  private applyPassiveOnHit(att: CState, def: CState, ability: AbilityDef) {
+    for (const spec of att.passiveMods.onHitStatus) {
+      if (spec.kind === 'dot') {
+        applyStatus(this, def, {
+          kind: 'dot',
+          label: spec.label,
+          magnitude: this.dotMagnitude(att, ability),
+          turns: spec.turns + (att.passiveMods.statDropDurationBonus || 0),
+          chance: spec.chance,
+          source: spec.source as any,
+        }, att);
+      } else {
+        applyStatus(this, def, {
+          ...spec,
+          turns: spec.turns + (att.passiveMods.statDropDurationBonus || 0),
+        }, att);
+      }
+    }
+    if (att.passiveMods.stealBuffOnHitChance > 0 &&
+        Math.random() < att.passiveMods.stealBuffOnHitChance) {
+      const buffs = def.statuses.filter((s) => POSITIVE_KINDS.has(s.kind));
+      if (buffs.length) {
+        const [removed] = buffs.splice(Math.floor(Math.random() * buffs.length), 1);
+        def.statuses = def.statuses.filter((s) => s !== removed);
+        this.logMsg(`${att.name} steals ${def.name}'s ${removed.label}!`, att.side === 'player' ? 'good' : 'bad');
+      }
+    }
+  }
+
   private dotMagnitude(att: CState, ability: AbilityDef): number {
     const n = Math.max(1, ability.scaling.length);
     let s = 0;
@@ -834,10 +897,22 @@ export class Battle {
       if (!trueDamage && attacker && attacker !== target && attacker.alive) {
         let rp = target.passiveMods.reflectPct;
         for (const s of target.statuses) if (s.kind === 'reflect') rp += s.magnitude;
-        if (rp > 0) {
+        const physOnly = target.passiveMods.reflectPhysOnly ||
+          target.statuses.some((s) => s.kind === 'reflect' && s.label === 'Physical Reflect');
+        if (rp > 0 && (!physOnly || source === 'Physical')) {
           const ref = Math.max(1, Math.round(dealt * rp));
           this.dealDamage(attacker, ref, 'reflect', true, target);
           this.logMsg(`${target.name} reflects ${ref} damage!`, target.side === 'player' ? 'good' : 'bad');
+        }
+      }
+      // signature: chance to shake off a debuff when hit
+      if (target.passiveMods.cleanseOnHitChance > 0 &&
+          Math.random() < target.passiveMods.cleanseOnHitChance) {
+        const negs = target.statuses.filter((s) => NEGATIVE_KINDS.has(s.kind));
+        if (negs.length) {
+          const rem = negs[Math.floor(Math.random() * negs.length)];
+          target.statuses = target.statuses.filter((s) => s !== rem);
+          this.logMsg(`${target.name} shakes off ${rem.label}!`, target.side === 'player' ? 'good' : 'bad');
         }
       }
     }
@@ -853,6 +928,7 @@ export class Battle {
     if (target.hp <= 0) {
       target.alive = false;
       target.hp = 0;
+      if (attacker && attacker !== target) attacker.killStacks += 1;
       this.logMsg(`${target.name} is defeated!`, target.side === 'player' ? 'good' : 'bad');
     }
     return dealt;
@@ -870,7 +946,7 @@ export class Battle {
       return;
     }
     const max = target.effectiveMaxHp();
-    const real = Math.min(amount, max - target.hp);
+    const real = Math.min(Math.round(amount * (target.passiveMods.healMult || 1)), max - target.hp);
     if (real > 0) {
       target.hp += real;
       this.logMsg(`${target.name} recovers ${real} HP.`, target.side === 'player' ? 'good' : 'bad');
